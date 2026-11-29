@@ -1,0 +1,77 @@
+{
+  "_hinweis": "Erwartungswerte aus einer Python-Nachbildung von DiscreteMarkovChain.log_likelihood und predict (Beispielmodell).",
+  "faelle": [
+    {
+      "folge": "k",
+      "ll": [
+        0.0,
+        0.0
+      ],
+      "entscheidung_label": 0,
+      "unentscheidbar": false
+    },
+    {
+      "folge": "kk",
+      "ll": [
+        -1.2039728043259361,
+        -0.916290731874155
+      ],
+      "entscheidung_label": 1,
+      "unentscheidbar": false
+    },
+    {
+      "folge": "kkfffk",
+      "ll": [
+        -4.658966610593761,
+        -4.023683323234501
+      ],
+      "entscheidung_label": 1,
+      "unentscheidbar": false
+    },
+    {
+      "folge": "kffffffffffffffffffffffffk",
+      "ll": [
+        -4.532152988406387,
+        -5.087916860256413
+      ],
+      "entscheidung_label": 0,
+      "unentscheidbar": false
+    },
+    {
+      "folge": "kkkk",
+      "ll": [
+        -3.6119184129778086,
+        -2.748872195622465
+      ],
+      "entscheidung_label": 1,
+      "unentscheidbar": false
+    },
+    {
+      "folge": "fk",
+      "ll": [
+        null,
+        null
+      ],
+      "entscheidung_label": 0,
+      "unentscheidbar": true
+    },
+    {
+      "folge": "kffff",
+      "ll": [
+        -0.5105548271013842,
+        -0.7937576621797146
+      ],
+      "entscheidung_label": 0,
+      "unentscheidbar": false
+    },
+    {
+      "folge": "kfkfkfk",
+      "ll": [
+        -10.05722165247817,
+        -8.756313697253589
+      ],
+      "entscheidung_label": 1,
+      "unentscheidbar": false
+    }
+  ]
+}

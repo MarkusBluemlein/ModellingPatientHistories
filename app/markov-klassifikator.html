@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+  Datei: markov-klassifikator.html
+  Datum: 20261030-1930
+  Thema: Demonstrations-App des Markov-Ketten-Klassifikators (Modell-JSON)
+  Annahmen: Modell liegt als ./model/model.json (localhost) bzw. ./model/model.js (file://)
+            vor oder wird über „Modell laden“ gewählt. Rein clientseitig, kein Training,
+            kein Backend. Begriffe gemäß M1–M12 (kein Prior, keine A-posteriori-Werte).
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markov-Ketten-Klassifikator</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="titelbalken">
+    <h1>Markov-Ketten-Klassifikator</h1>
+  </header>
+
+  <main class="karte">
+    <div class="karten-kopf">Demonstration</div>
+
+    <section class="karten-inhalt">
+
+      <!-- Modellstatus ---------------------------------------------------- -->
+      <div class="modellzeile">
+        <span id="modell-status" class="status status--unbekannt">Modell wird geladen …</span>
+        <label class="datei-knopf">
+          Modell laden
+          <input id="modell-datei" type="file" accept="application/json,.json" hidden>
+        </label>
+      </div>
+      <p id="modell-hinweis" class="hinweis-warnung" hidden></p>
+
+      <!-- Verlauf erstellen ----------------------------------------------- -->
+      <p class="fuehrung">Erstelle einen Patientenverlauf (ein Zustand je Monat):</p>
+
+      <div class="knopfleiste">
+        <button id="btn-contact" class="verlauf-knopf">
+          <span class="symbol symbol--contact"></span> Füge „Kontakt“ hinzu
+        </button>
+        <button id="btn-no-contact" class="verlauf-knopf">
+          <span class="symbol symbol--no-contact"></span> Füge „kontaktfrei“ hinzu
+        </button>
+        <div class="knopfreihe">
+          <button id="btn-zurueck" class="verlauf-knopf verlauf-knopf--klein">Letzten Monat entfernen</button>
+          <button id="btn-reset" class="verlauf-knopf verlauf-knopf--klein verlauf-knopf--reset">Verlauf zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="texteingabe">
+        <label for="eingabe-text">oder als Zeichenfolge (k = Kontakt, f = kontaktfrei):</label>
+        <div class="texteingabe-zeile">
+          <input id="eingabe-text" type="text" placeholder="z. B. kkfffk" autocomplete="off" spellcheck="false">
+          <button id="btn-text" class="datei-knopf">Übernehmen</button>
+        </div>
+      </div>
+
+      <p class="fuehrung">Zu prüfender Patientenverlauf <span id="verlauf-laenge" class="laenge"></span>:</p>
+      <div id="verlauf-anzeige" class="verlauf-anzeige" aria-live="polite"></div>
+      <ul id="regel-hinweise" class="regel-hinweise"></ul>
+
+      <div class="pruef-zeile">
+        <button id="btn-pruefe" class="pruef-knopf" disabled>Prüfe den aktuellen Verlauf</button>
+      </div>
+
+      <!-- Ergebnis --------------------------------------------------------- -->
+      <p class="fuehrung">Entscheidung des Markov-Ketten-Klassifikators:</p>
+      <div id="ergebnis" class="ergebnis-text">— noch kein Verlauf geprüft —</div>
+
+      <details id="details-loglik" class="loglik">
+        <summary>Log-Likelihoods und Log-Likelihood-Quotient Λ</summary>
+        <table class="loglik-tabelle">
+          <thead><tr><th>Kette</th><th>Log-Likelihood ℓ</th></tr></thead>
+          <tbody id="ll-zeilen"><tr><td colspan="2">–</td></tr></tbody>
+        </table>
+        <p class="hinweis-klein">
+          Λ = ℓ<sub>DEATH</sub> − ℓ<sub>NO_DEATH</sub> = <strong id="ll-lambda">–</strong>.
+          Regel: Λ &gt; 0 → „DEATH“, sonst „NO_DEATH“.
+        </p>
+      </details>
+
+      <details id="details-zerlegung" class="loglik">
+        <summary>Zerlegung von Λ nach Übergängen</summary>
+        <table class="loglik-tabelle">
+          <thead>
+            <tr><th>Term</th><th>Anzahl n</th><th>Gewicht w = ln(p<sub>DEATH</sub>/p<sub>NO_DEATH</sub>)</th><th>Beitrag n · w</th></tr>
+          </thead>
+          <tbody id="zerlegung-zeilen"><tr><td colspan="4">–</td></tr></tbody>
+          <tfoot><tr><th>Summe = Λ</th><th></th><th></th><th id="zerlegung-summe">–</th></tr></tfoot>
+        </table>
+        <p class="hinweis-klein">
+          Der Verlauf geht nur über seine Übergangszählungen in die Entscheidung ein.
+          Positive Gewichte sprechen für „DEATH“, negative für „NO_DEATH“.
+        </p>
+      </details>
+
+      <details id="details-modell" class="loglik">
+        <summary>Parameter der beiden Ketten (π, P) und Gewichtsmatrix</summary>
+        <div id="modell-parameter" class="modell-parameter">–</div>
+      </details>
+
+      <p class="hinweis-klein fussnote">
+        Λ ist keine Sterbewahrscheinlichkeit. Die Entscheidung sagt nur, unter welcher der beiden
+        Ketten der Verlauf die größere Log-Likelihood hat. Die Zustände sind datentechnisch definiert
+        (Kontakt = Monat mit mindestens einem erfassten Krankenhaus-, Intensiv- oder Notaufnahmekontakt). Demonstration zur Masterarbeit, keine klinische Anwendung.
+      </p>
+    </section>
+  </main>
+
+  <script src="./js/modell.js"></script>
+  <!-- optional für file://-Betrieb; fehlt die Datei, wird sie ignoriert -->
+  <script src="./model/model.js" onerror="void 0"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

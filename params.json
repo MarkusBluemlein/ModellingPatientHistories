@@ -1,0 +1,9 @@
+{
+  "daten_pfad": "data/derived",
+  "ausgabe_pfad": "output",
+  "seed": 42,
+  "langlaufend_min": 3,
+  "glaettung_alpha": 0.0,
+  "test_anteil": 0.2,
+  "n_splits": 4
+}

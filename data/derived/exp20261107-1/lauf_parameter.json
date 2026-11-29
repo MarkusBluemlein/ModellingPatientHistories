@@ -1,0 +1,13 @@
+{
+  "exp_id": "exp20261107-1",
+  "parameter": {
+    "daten_pfad": "data/derived",
+    "ausgabe_pfad": "output",
+    "seed": 42,
+    "test_anteil": 0.2,
+    "n_splits": 4,
+    "langlaufend_min": 3,
+    "glaettung_alpha": 0.0
+  },
+  "erzeugt_am": "2026-11-07T12:08:00+00:00"
+}

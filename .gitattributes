@@ -1,0 +1,23 @@
+# Zeilenenden vereinheitlichen (macOS/Linux/Windows)
+* text=auto
+
+# Textdateien immer mit LF
+*.py    text eol=lf
+*.ipynb text eol=lf
+*.sql   text eol=lf
+*.sh    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.tex   text eol=lf
+*.bib   text eol=lf
+
+# Binärdateien nie verändern
+*.png binary
+*.jpg binary
+*.pdf binary
+*.parquet binary
+
+# Notebooks: Ausgaben beim Commit entfernen (nbstripout)
+*.ipynb filter=nbstripout
+*.zpln filter=nbstripout
+*.ipynb diff=ipynb

@@ -1,0 +1,153 @@
+/* =======================
+   Datei: css/style.css
+   Datum: 20261012-1615
+   Thema: Gestaltung der Demonstrations-App (Modell-JSON); Grundgestaltung aus der
+          Entwurfsskizze der Version vom 09.08.2026 übernommen und erweitert.
+   ======================= */
+
+:root {
+  --blau: #2f5f96;
+  --gelb: #f5b301;
+  --grau-knopf: #b8b8b8;
+  --grau-knopf-rand: #8f8f8f;
+  --gruen: #1a8f2e;
+  --gelb-contact: #f5c518;
+  --rahmen: #2f5f96;
+  --text: #1c1c1c;
+  --hinweis: #666;
+  --warnung: #8a5a00;
+  --karte-bg: #ffffff;
+  --seite-bg: #f4f5f7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--seite-bg);
+}
+
+.titelbalken {
+  background: var(--blau); color: #fff;
+  border-radius: 6px 6px 0 0; padding: 14px 20px;
+  max-width: 720px; margin: 0 auto;
+}
+.titelbalken h1 { margin: 0; font-size: 22px; text-align: center; letter-spacing: 0.3px; }
+
+.karte {
+  max-width: 720px; margin: 0 auto; background: var(--karte-bg);
+  border: 2px solid var(--rahmen); border-top: none; border-radius: 0 0 6px 6px;
+}
+.karten-kopf { background: var(--gelb); font-weight: 700; font-size: 18px; text-align: center; padding: 10px; }
+.karten-inhalt { padding: 18px 22px 26px; }
+
+.fuehrung { margin: 18px 0 8px; font-weight: 600; }
+.laenge { font-weight: 400; color: var(--hinweis); }
+.hinweis-klein { color: var(--hinweis); font-size: 12.5px; margin: 6px 0 0; }
+.hinweis-warnung {
+  font-size: 12.5px; color: var(--warnung); background: #fff7e0;
+  border: 1px solid #f0d58a; border-radius: 4px; padding: 6px 10px; margin: 8px 0 0;
+}
+.fussnote { margin-top: 22px; border-top: 1px solid #eee; padding-top: 10px; }
+
+/* Modellstatus */
+.modellzeile {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 6px; border-bottom: 1px solid #eee;
+}
+.status { font-size: 13px; font-weight: 600; }
+.status--ok { color: var(--gruen); }
+.status--fehler { color: #c0392b; }
+.status--unbekannt { color: var(--hinweis); }
+
+.datei-knopf {
+  background: var(--grau-knopf); border: 1px solid var(--grau-knopf-rand);
+  border-radius: 5px; padding: 6px 12px; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.datei-knopf:hover { filter: brightness(0.97); }
+
+/* Verlauf-Knöpfe */
+.knopfleiste { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 4px; }
+.knopfreihe { display: flex; gap: 10px; }
+.knopfreihe > * { flex: 1; }
+.verlauf-knopf {
+  display: flex; align-items: center; gap: 10px; justify-content: center;
+  background: var(--grau-knopf); border: 1px solid var(--grau-knopf-rand);
+  border-radius: 5px; padding: 10px 14px; font-size: 15px; cursor: pointer;
+}
+.verlauf-knopf:hover:not(:disabled) { filter: brightness(0.97); }
+.verlauf-knopf:disabled { opacity: 0.55; cursor: not-allowed; }
+.verlauf-knopf--klein { font-size: 13.5px; padding: 8px 10px; }
+.verlauf-knopf--reset { font-style: italic; }
+
+.symbol { display: inline-block; width: 15px; height: 15px; border: 1px solid #333; }
+.symbol--no-contact { background: var(--gruen); border-radius: 2px; }
+.symbol--contact  { background: var(--gelb-contact); border-radius: 50%; }
+
+/* Texteingabe */
+.texteingabe { margin-top: 12px; font-size: 13.5px; color: var(--hinweis); }
+.texteingabe-zeile { display: flex; gap: 8px; margin-top: 4px; }
+.texteingabe input {
+  flex: 1; min-width: 0; font-family: Consolas, monospace; font-size: 14px;
+  padding: 6px 8px; border: 1px solid var(--grau-knopf-rand); border-radius: 5px;
+}
+
+/* Verlaufsanzeige */
+.verlauf-anzeige {
+  min-height: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 4px;
+}
+.perle { width: 15px; height: 15px; border: 1px solid #333; }
+.perle--no-contact { background: var(--gruen); border-radius: 2px; }
+.perle--contact  { background: var(--gelb-contact); border-radius: 50%; }
+.perle--jahr   { margin-right: 8px; }                  /* kleine Lücke nach je 12 Monaten */
+.verlauf-leer { color: var(--hinweis); font-style: italic; }
+
+.regel-hinweise { margin: 4px 0 0; padding-left: 18px; color: var(--warnung); font-size: 12.5px; }
+.regel-hinweise li { margin: 2px 0; }
+
+/* Prüfen */
+.pruef-zeile { margin: 16px 0 4px; }
+.pruef-knopf {
+  width: 100%; background: var(--grau-knopf); border: 1px solid var(--grau-knopf-rand);
+  border-radius: 5px; padding: 11px 14px; font-size: 15px; cursor: pointer;
+}
+.pruef-knopf:disabled { opacity: 0.55; cursor: not-allowed; }
+.pruef-knopf:not(:disabled):hover { filter: brightness(0.97); }
+
+/* Ergebnis */
+.ergebnis-text {
+  color: var(--blau); font-size: 15px; line-height: 1.5;
+  background: #eef3fa; border-left: 4px solid var(--blau);
+  padding: 12px 14px; border-radius: 0 5px 5px 0; margin: 6px 0 0;
+}
+.ergebnis-kopf { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.ergebnis-text.death { color: #8a2b2b; background: #f9edea; border-left-color: #8a2b2b; }
+.ergebnis-text--unentscheidbar { color: var(--warnung); background: #fff7e0; border-left-color: var(--gelb); }
+.ergebnis-text--fehler { color: #c0392b; background: #fdecea; border-left-color: #c0392b; }
+
+/* Details-Tabellen */
+.loglik { margin-top: 14px; }
+.loglik summary { cursor: pointer; font-size: 13.5px; color: var(--hinweis); }
+.loglik-tabelle { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 13.5px; }
+.loglik-tabelle th, .loglik-tabelle td { border: 1px solid #ddd; padding: 6px 8px; text-align: right; }
+.loglik-tabelle th:first-child, .loglik-tabelle td:first-child { text-align: left; }
+.loglik-tabelle thead th, .loglik-tabelle tfoot th { background: #f0f3f7; }
+.zeile-leer td { color: #aaa; }
+
+/* Modellparameter */
+.modell-parameter { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.kette { flex: 1 1 200px; font-size: 13px; }
+.kette h3 { font-size: 13.5px; margin: 0 0 4px; }
+.kette p { margin: 2px 0 6px; }
+.matrix { border-collapse: collapse; font-size: 13px; }
+.matrix caption { text-align: left; color: var(--hinweis); font-size: 12px; padding-bottom: 2px; }
+.matrix th, .matrix td { border: 1px solid #ddd; padding: 4px 8px; text-align: right; }
+.matrix thead th, .matrix tbody th { background: #f0f3f7; font-weight: 600; }
+
+@media (max-width: 480px) {
+  .karten-inhalt { padding: 14px 14px 20px; }
+  .knopfreihe { flex-direction: column; }
+}

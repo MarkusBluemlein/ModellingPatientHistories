@@ -1,0 +1,34 @@
+name: thesis
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python>=3.13,<3.14
+
+  # Notebook
+  - ipykernel
+  - jupyter
+  - jupyterlab
+
+  # Data Science
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib>=3.10
+
+  # DB / Konfiguration
+  - sqlalchemy
+  - psycopg
+  - libpq  
+  - python-dotenv
+
+  # File formats
+  - pyarrow
+  
+  # Test / Tooling
+  - pytest
+  - nbstripout         # optional: Notebooks beim Commit ohne Ausgaben speichern
+  - pip
+  # Installiere das lokale Projekt als Paket (src/mph wird importierbar)
+  - pip:
+      - -e .
