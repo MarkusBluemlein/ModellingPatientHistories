@@ -43,7 +43,7 @@ Patientendaten, sondern nur das Modell: je Endpunkt die Anfangsverteilung π und
     ├── js/modell.js                Rechenkern (Validierung, ℓ, Λ, Zerlegung), ohne Bedienoberfläche
     ├── js/app.js                   Bedienoberfläche
     ├── model/model.json            Beispielmodell mit fiktiven Werten (Werte wie tests/beispielmodell.json)
-    ├── model/model.js              dasselbe Beispielmodell für den Start ohne Server
+    ├── model/model.js              dasselbe Beispielmodell als Skript (wird beim Start zuerst verwendet)
     ├── tests/selbsttest.js         Selbsttest des Rechenkerns (Node.js)
     ├── tests/beispielmodell.json   Beispielmodell mit fiktiven Werten (nur für den Selbsttest)
     ├── tests/testfaelle.json       Erwartungswerte zum Beispielmodell (aus der Python-Implementierung)
@@ -51,14 +51,17 @@ Patientendaten, sondern nur das Modell: je Endpunkt die Anfangsverteilung π und
 
 ## Starten
 
-**Mit lokalem Server** (lädt `model/model.json`):
+**Mit lokalem Server:**
 
     cd app
     python -m http.server 8000
     # im Browser: http://localhost:8000/markov-klassifikator.html
 
-**Ohne Server:** `markov-klassifikator.html` im Browser öffnen. Die App verwendet dann
-`model/model.js`. Über „Modell laden“ lässt sich jederzeit eine andere Modelldatei wählen.
+**Ohne Server:** `markov-klassifikator.html` im Browser öffnen.
+
+In beiden Fällen verwendet die App das Beispielmodell aus `model/model.js`; nur wenn diese Datei fehlt,
+lädt sie mit lokalem Server `model/model.json`. Über „Modell laden“ lässt sich jederzeit eine andere
+Modelldatei wählen.
 
 ## Bedienung
 

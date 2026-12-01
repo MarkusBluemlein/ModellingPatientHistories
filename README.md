@@ -16,14 +16,15 @@ Archivierte Referenzfassung zur Masterarbeit (Version 1.0.0, Tag `v1.0`). Das Re
 schreibgeschützt; es wird nicht weiterentwickelt, Beiträge (Issues, Pull Requests) sind nicht
 vorgesehen. Die Ausführung setzt einen eigenen PhysioNet-Zugang zu MIMIC-IV voraus (siehe „Daten und
 Datenschutz“). Das in der Analyse berechnete Modell ist nicht enthalten; die App nutzt ein
-Beispielmodell mit fiktiven Werten. Die Masterarbeit liegt als PDF in `thesis/`, die
-Systemdokumentation (deutsch und englisch) als PDF in `docs/`.
+Beispielmodell mit fiktiven Werten. Die Masterarbeit und die Abschlusspräsentation liegen als PDF in
+`thesis/`, die Systemdokumentation (deutsch und englisch) als PDF in `docs/`.
 
 *Status: archived reference implementation of the master's thesis (version 1.0.0, tag `v1.0`). The
 repository is read-only and will not be developed further; contributions (issues, pull requests) are
 not accepted. Running the code requires your own PhysioNet access to MIMIC-IV. The model computed in
-the analysis is not included; the app uses an example model with fictitious values. The thesis is
-available as a PDF in `thesis/`, the system documentation (German and English) as PDFs in `docs/`.*
+the analysis is not included; the app uses an example model with fictitious values. The thesis and the final
+presentation (in German) are available as PDFs in `thesis/`, the system documentation (German and
+English) as PDFs in `docs/`.*
 
 ## Methode in Kürze
 
@@ -103,7 +104,7 @@ Im Repository liegen ausschließlich Code, SQL-Definitionen, eine Schema-Beschre
 | `modell/` | Ablage des berechneten Modells (π und P je Klasse, JSON); nur lokal, nicht versioniert |
 | `app/` | Demonstrations-App im Browser mit Beispielmodell (siehe `app/README.md`) |
 | `docs/` | Versionsliste der Umgebung (`umgebung.yml`), Systemdokumentation als PDF (deutsch und englisch), Nachweise des Zugangs (CITI, Data Use Agreements) |
-| `thesis/` | Masterarbeit (PDF) |
+| `thesis/` | Masterarbeit und Abschlusspräsentation (PDF) |
 
 ## Installation
 
@@ -145,10 +146,10 @@ Daten als CSV) unter `output/<exp>/` abgelegt.
 ## Lizenz
 
 Code: MIT-Lizenz (siehe `LICENSE`). MIMIC-IV und PhysioNet-Bestandteile unterliegen eigenen
-Nutzungsbedingungen. Das PDF der Masterarbeit in `thesis/` ist von der MIT-Lizenz ausgenommen:
-© 2026 Markus Blümlein, alle Rechte vorbehalten.
+Nutzungsbedingungen. Die PDFs der Masterarbeit und der Abschlusspräsentation in `thesis/` sind von
+der MIT-Lizenz ausgenommen: © 2026 Markus Blümlein, alle Rechte vorbehalten.
 
-*The thesis PDF in `thesis/` is not covered by the MIT License: © 2026 Markus Blümlein, all rights reserved.*
+*The PDFs of the thesis and the final presentation in `thesis/` are not covered by the MIT License: © 2026 Markus Blümlein, all rights reserved.*
 
 ## Zitation
 
